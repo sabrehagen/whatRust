@@ -474,3 +474,9 @@ test('chains onto existing __wrRelang and updates handle labels live', () => {
   assert.equal(prevCalled, 1);
   assert.match(handle.getAttribute('aria-label'), /Drag to resize/);
 });
+
+test('stacks divider host above WhatsApp root and sidebar z-index layers', () => {
+  const ctx = harness();
+  const host = ctx.getHost();
+  assert.ok(Number(host.style.zIndex) > 200);
+});
